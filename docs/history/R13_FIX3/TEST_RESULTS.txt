@@ -1,0 +1,11 @@
+PASS: standalone startup C++11 mock (config options, one M5.begin, title draw, begin, 2 game loops)
+PASS: GamePhysics.hpp SHA unchanged from R12 FIX4
+PASS: GameControls.hpp SHA unchanged from R12 FIX4
+PASS: flash_app_only.py SHA unchanged from R12 FIX4
+PASS: source diff game changes limited to API entry and comments
+PASS: PlatformIO config excludes 00_smoke / git staging
+PASS: board JSON qio_opi and 16MB
+PASS: C++11 physics AUTO CUP ON/OFF test
+PASS: Python flash script syntax
+NOT RUN: actual Windows PlatformIO ESP32-S3 compile
+NOT RUN: physical StopWatch AMOLED output / audio / touch

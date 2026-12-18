@@ -1,0 +1,2 @@
+R13 FIX3 HISTORICAL RELEASE EVIDENCE
+These are snapshots from the original ZIP and may say "not yet tested" because they predate the subsequent user confirmation that the R13 FIX3 display appeared. For CURRENT status consult /golf.txt and /rule.txt. Do not use obsolete commands from old notes.

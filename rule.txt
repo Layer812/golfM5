@@ -1,0 +1,79 @@
+BALL'S EYE GOLF / golfM5 — Development Rules R1
+Updated: 2026-12-18 (JST)
+Repository: https://github.com/Layer812/golfM5
+Default branch: main
+
+PURPOSE
+This file is the persistent development contract for this repository.
+Another developer or coding agent must read rule.txt AND golf.txt before making
+changes. README.md / README_JA.md are player-facing, not engineering runbooks.
+
+1. SOURCE OF TRUTH
+- The latest committed main branch is the only authoritative working source.
+- The reference functional release is R13 FIX3 (BALL'S EYE GOLF for StopWatch).
+- Preserve the working R13 FIX3 baseline until a replacement is actually
+  verified on hardware. Do not mark a host build as a physical-device PASS.
+- R12 FIX4 and earlier revisions remain in Git history. Historical files under
+  docs/history/ are archival evidence; their old status statements are NOT
+  the current status. Do not copy an older build flow over the current one.
+- Do not force-push, rewrite historical commits, or mix files from other apps.
+
+2. PRODUCT AND USER EXPERIENCE
+- The game is FIRST-PERSON golf, from the ball's point of view; keep it so.
+- Preserve nine different holes, the scorecard, three-ball long drive, wind,
+  hazards, ball physics, left/right impact, AUTO CUP ON/OFF and club sounds.
+- Buttons: left opens settings, right shoots; touch operates arrows/IMPACT.
+- Do not replace the game's content or rules while updating the boot or build.
+- Use readable UI text. Avoid the smallest fonts for new interfaces.
+- Do not perform cosmetic rewrites or unrelated refactors during a bug fix.
+
+3. HARDWARE AND KNOWN-GOOD BUILD
+- Target: M5Stack StopWatch / ESP32-S3, 16MB Flash, 8MB OPI PSRAM,
+  466x466 AMOLED design coordinates.
+- Build definition: boards/golf-stopwatch.json; memory_type=qio_opi,
+  flash_mode=qio, PSRAM=opi, USB-Serial/JTAG and 16MB flash.
+- Current tested generation: PlatformIO espressif32 @ 6.12.0;
+  M5Unified @ 0.2.21; M5GFX @ 0.2.28; Arduino framework.
+- These 0.2.x versions belong to THIS baseline. Do not mix with another
+  application's M5Unified/M5GFX 0.3.x without an intentional migration.
+- Only src/main.cpp owns M5.config() / M5.begin(cfg). Exactly one M5.begin.
+- Preserve initial title drawing before the game renderer starts; preserve
+  brightness=180, rotation=0 unless a verified change is approved.
+- No manual GPIO46 or AMOLED power/reset control.
+- M5.update() is invoked by the game update loop, not twice per frame.
+
+4. FLASH / DEVICE SAFETY — NON-NEGOTIABLE
+- Use APP-ONLY writes; never erase the complete flash or alter bootloader,
+  partition table, NVS, otadata, filesystem, or other APP slots.
+- The COM port is a parameter, NOT a device identity. COM13/COM16 are examples.
+- Confirm the live ESP32-S3, physical flash size, security, partition table,
+  target APP, header and image fit using flash_app_only.py before writing.
+- factory APP may be labeled app0; select by type/subtype rather than name.
+- In factory-only layouts with zero OTA APPs, ignore unused otadata; in OTA
+  layouts resolve the actual next boot APP, or STOP if ambiguous.
+- ROM DOWNLOAD mode is required. Do not silently force resets or retry writes.
+- Existing firmware is overwritten by the selected APP write; the user makes
+  the device available for flashing. No redundant diagnostic-only runs.
+
+5. RELEASE / LICENSING / DOCS
+- Original source files are MIT-licensed: see LICENSE and SPDX headers.
+- Third-party SDKs/libraries keep their own licenses. Screenshots/WAV previews
+  are not declared MIT in the source license; verify rights before repackaging.
+- Player-facing README.md is English; README_JA.md is Japanese. Keep them
+  concise: gameplay, controls, installation, license. Do not add long build
+  instructions or internal initialization explanations to these READMEs.
+- Place engineering details, test results, and future work in golf.txt.
+- For every meaningful code change: update golf.txt with exact changes,
+  commit/date, verification level, known issues and next actions.
+- For changes to enduring policies, update this rule.txt deliberately.
+- Commit complete working files (not source fragments) and keep build files
+  together with app code. Do not publish credentials, private data, local
+  build caches, or a firmware.bin as source.
+
+6. VERIFICATION LANGUAGE
+- BUILD PASS = toolchain linked / generated firmware, not device execution.
+- HOST PASS = C++ mock/physics or Python preflight tests, not physical input.
+- FLASH PASS = write/readback succeeds on identified real device only.
+- DISPLAY PASS = user observed real StopWatch screen display.
+- GAMEPLAY PASS = full controls and game modes physically exercised.
+- Unknowns must remain explicitly UNVERIFIED. Never infer undocumented PASS.

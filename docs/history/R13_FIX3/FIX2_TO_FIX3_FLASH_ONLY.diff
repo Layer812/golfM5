@@ -1,0 +1,30 @@
+--- FIX2/flash_app_only.py
++++ FIX3/flash_app_only.py
+@@ -150,9 +150,13 @@
+     """Resolve the next boot APP using live partition subtypes and otadata."""
+     factory, ota_by_slot = boot_apps(found)
+     count = len(ota_by_slot)
++    # ESP-IDF bootloader_utility_get_selected_boot_partition() selects the
++    # factory APP when app_count == 0, even if an otadata partition exists and
++    # contains stale or partially initialized records. No OTA APP can boot.
++    # Avoid rejecting this valid factory-only layout due to unused otadata.
++    if factory is not None and count == 0:
++        return factory, 'factory-only layout (no OTA APP slots)'
+     if ota_data is None:
+-        if factory is not None and count == 0:
+-            return factory, 'factory-only table (no otadata; no OTA APPs)'
+         raise RuntimeError('Cannot determine boot APP without otadata')
+     if len(ota_data) != 0x2000:
+         raise RuntimeError('Bad otadata size')
+@@ -222,7 +226,10 @@
+     for name, (typ, sub, off, cap) in found.items():
+         print(f'  {name}: type={typ} subtype=0x{sub:02X} offset=0x{off:X} size=0x{cap:X}', flush=True)
+     print('READ-ONLY BOOT APP SELECTION', flush=True)
+-    if 'otadata' in found:
++    factory, ota_slots = boot_apps(found)
++    # With no OTA APP partitions, the bootloader always uses factory and does
++    # not consult otadata for choosing an APP. Skip this unnecessary read.
++    if 'otadata' in found and ota_slots:
+         _, _, ota_off, ota_size = found['otadata']
+         ota_data = read(port, ota_off, ota_size)
+     else:

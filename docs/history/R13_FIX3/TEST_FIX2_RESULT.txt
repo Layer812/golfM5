@@ -1,0 +1,56 @@
+test_app_overlap_rejected (__main__.BootSelectionTests.test_app_overlap_rejected) ... ok
+test_bad_ota_crc_rejected (__main__.BootSelectionTests.test_bad_ota_crc_rejected) ... ok
+test_bad_otadata_type_rejected (__main__.BootSelectionTests.test_bad_otadata_type_rejected) ... ok
+test_duplicate_factory_rejected (__main__.BootSelectionTests.test_duplicate_factory_rejected) ... ok
+test_factory_app0_and_erased_otadata (__main__.BootSelectionTests.test_factory_app0_and_erased_otadata) ... ok
+test_factory_default_and_ota_available (__main__.BootSelectionTests.test_factory_default_and_ota_available) ... ok
+test_factory_named_factory (__main__.BootSelectionTests.test_factory_named_factory) ... ok
+test_logged_device_factory_app0_no_ota_no_otadata (__main__.BootSelectionTests.test_logged_device_factory_app0_no_ota_no_otadata) ... ok
+test_main_factory_only_flashes_selected_0x10000_only (__main__.BootSelectionTests.test_main_factory_only_flashes_selected_0x10000_only) ... PASS: ESP32-S3 image header, 16MB, 614608 bytes
+READ-ONLY ESP32-S3 + 16MB FLASH CHECK
+READ-ONLY SECURITY STATUS
+READ-ONLY PARTITION TABLE at 0x8000
+PASS: validated live partition table (3 entries)
+  nvs: type=1 subtype=0x02 offset=0x9000 size=0x4000
+  phy_init: type=1 subtype=0x01 offset=0xF000 size=0x1000
+  app0: type=0 subtype=0x00 offset=0x10000 size=0x300000
+READ-ONLY BOOT APP SELECTION
+PASS: next boot app0 at 0x10000 size 0x300000 (factory-only table (no otadata; no OTA APPs))
+READ-ONLY selected APP header (0x20 bytes)
+PASS: selected APP is already bootable (ESP image magic)
+FLASHING ONLY SELECTED APP; no otadata/bootloader/partition/NVS/storage/coredump changes
+PASS: APP-only flash command completed to app0 at 0x10000
+DEVICE LEFT IN ROM MODE: close monitors, SHORT-PRESS the power button once.
+NOTE: Windows may re-enumerate as COM17 on app boot. Do not open a serial monitor to check the screen.
+ok
+test_main_never_flashes_on_missing_app_header (__main__.BootSelectionTests.test_main_never_flashes_on_missing_app_header) ... PASS: ESP32-S3 image header, 16MB, 4096 bytes
+READ-ONLY ESP32-S3 + 16MB FLASH CHECK
+READ-ONLY SECURITY STATUS
+READ-ONLY PARTITION TABLE at 0x8000
+PASS: validated live partition table (3 entries)
+  nvs: type=1 subtype=0x02 offset=0x9000 size=0x4000
+  phy_init: type=1 subtype=0x01 offset=0xF000 size=0x1000
+  app0: type=0 subtype=0x00 offset=0x10000 size=0x300000
+READ-ONLY BOOT APP SELECTION
+PASS: next boot app0 at 0x10000 size 0x300000 (factory-only table (no otadata; no OTA APPs))
+READ-ONLY selected APP header (0x20 bytes)
+ok
+test_no_app_rejected (__main__.BootSelectionTests.test_no_app_rejected) ... ok
+test_no_valid_ota_rejected (__main__.BootSelectionTests.test_no_valid_ota_rejected) ... ok
+test_ota_label_subtype_mismatch_rejected (__main__.BootSelectionTests.test_ota_label_subtype_mismatch_rejected) ... ok
+test_ota_no_otadata_rejected (__main__.BootSelectionTests.test_ota_no_otadata_rejected) ... ok
+test_ota_only_erased (__main__.BootSelectionTests.test_ota_only_erased) ... ok
+test_ota_slots_by_subtype_not_label (__main__.BootSelectionTests.test_ota_slots_by_subtype_not_label) ... ok
+test_ota_subtype_gap_rejected (__main__.BootSelectionTests.test_ota_subtype_gap_rejected) ... ok
+test_pending_ota_rejected (__main__.BootSelectionTests.test_pending_ota_rejected) ... ok
+test_size_guard_and_image_magic (__main__.BootSelectionTests.test_size_guard_and_image_magic) ... PASS: ESP32-S3 image header, 16MB, 4096 bytes
+ok
+test_unknown_app_subtype_rejected (__main__.BootSelectionTests.test_unknown_app_subtype_rejected) ... ok
+test_unsupported_factory_label_spoof_rejected (__main__.BootSelectionTests.test_unsupported_factory_label_spoof_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.007s
+
+OK
+
+Protected build/game files: SHA256 match R13 FIX1

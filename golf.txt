@@ -1,0 +1,227 @@
+BALL'S EYE GOLF — PERSISTENT DEVELOPMENT HANDOFF / STATUS / BACKLOG
+Updated: 2026-12-18 JST
+Repository: https://github.com/Layer812/golfM5
+Branch: main
+Status baseline: R13 FIX3 independent-startup version (preserved)
+Read first: rule.txt, then this file. Check GitHub's current HEAD after reading.
+
+======================================================================
+1. WHAT THIS PROJECT IS
+======================================================================
+An original, first-person golf game for the round-screen M5Stack StopWatch.
+The player observes flight, landing, rolling and hazards from the ball's eye.
+The project includes a standalone Arduino/PlatformIO application, a 3D golf
+simulation, 9 courses, a three-ball long-drive mode and safe APP-only flashing.
+Public-facing text is in README.md (English) and README_JA.md (Japanese).
+
+Features already present in code, not promises:
+- Nine separately described course layouts, 92-480m, with fairway shape,
+  obstacles/hazards such as trees, water, ravines and bunkers.
+- Tournament scorecard with strokes, par and cumulative performance.
+- Long-drive challenge with three attempts and longest-distance result.
+- Shot direction, variable shot power, impact side, wind, trajectory, bounce,
+  rolling, cup detection, falling/recovery sequences and penalties.
+- AUTO CUP ON/OFF; the player may choose automated cup-facing or manual aim.
+- Left physical button=settings; right physical button=shot; touch arrows
+  change aim; IMPACT drag adjusts strike offset; completion advances stage.
+- Different short PCM shot effects for driver, spoon and putter, plus sound
+  and vibration controls; WAV_PREVIEW files are preview assets.
+
+======================================================================
+2. SOURCE INVENTORY (CURRENT GIT FILES)
+======================================================================
+src/main.cpp                  Unique setup()/loop(), hardware init and handoff.
+src/golf_game.cpp             UI, rendering, game state, inputs, audio and modes.
+src/GamePhysics.hpp           Host-testable ball physics and nine course data.
+src/GameControls.hpp          Pure touch hit-testing and gesture tracking.
+platformio.ini                Pinned PlatformIO build configuration.
+boards/golf-stopwatch.json    ESP32-S3 StopWatch board definition incl. qio_opi.
+flash_app_only.py             Live-device APP selection and safe APP-only write.
+RUN_NATIVE_BUILD_ONLY.cmd     Windows build-only entrypoint.
+RUN_NATIVE_BUILD_FLASH_APP_ONLY.cmd   Windows build + safe flash entrypoint.
+TEST_FACTORY_APP_BOOT.py      21 Python flash-selection regression cases.
+TEST_FACTORY_ONLY_FIX3.py    5 Python factory-only / OTA regression cases.
+tests/TEST_AUTO_CUP_AIM.cpp   C++ golf direction/auto-cup regression test.
+tests/TEST_NATIVE_BOOT.cpp   C++ setup/loop mock regression test.
+tests/host_mock/*             Minimal host-only StopWatch API mocks.
+tests/RUN_HOST_TESTS.sh       Linux/macOS host-only test runner.
+LICENSE                       MIT license for original source code.
+WAV_PREVIEW/                  Three impact WAV previews (asset licensing distinct).
+*.png                         Two prototype images (asset licensing distinct).
+docs/history/R13_FIX3/       Original release notes, text logs and patch diffs.
+rule.txt                      Project contract / safety and documentation rules.
+golf.txt                      This persistent status, roadmap and decision log.
+
+Only original/hand-authored sources belong in Git; .pio, virtualenvs,
+__pycache__, downloaded third-party code and firmware.bin are build outputs.
+The source inventory is an identity map, not a claim of third-party ownership.
+
+======================================================================
+3. CURRENT CONFIGURATION AND BUILD PROCEDURE
+======================================================================
+Hardware: ESP32-S3R8 / 16MB flash / 8MB OPI PSRAM / 466x466 round AMOLED.
+Framework: Arduino for ESP32-S3 via PlatformIO espressif32 @ 6.12.0.
+Pinned libraries: M5Unified @ 0.2.21, M5GFX @ 0.2.28.
+Board JSON: qio_opi, QIO flash, OPI PSRAM, USB-CDC flags enabled.
+Entrypoint: src/main.cpp, M5.config(), M5.begin() once, brightness 180,
+rotation 0, initial title frame, balls_eye_golf::begin(). The game's normal
+Arduino loop calls balls_eye_golf::update(), which handles M5.update().
+
+Build-only from repo root on Windows:
+    RUN_NATIVE_BUILD_ONLY.cmd
+Equivalent: pio run -e golf_native
+Output: .pio\build\golf_native\firmware.bin
+
+Physical write (ONLY when real StopWatch is already in ROM DOWNLOAD mode):
+    RUN_NATIVE_BUILD_FLASH_APP_ONLY.cmd COMxx
+COMxx must be replaced by actual selected COM port; COM13 is not a constant.
+The CMD builds first, then calls flash_app_only.py with the verified BIN.
+Do not call erase_flash or write 0x0 / 0x8000 / 0xE000 / NVS / SPIFFS.
+
+Host regression tests on Linux/macOS with g++ and Python 3:
+    bash tests/RUN_HOST_TESTS.sh
+Runs the C++ AUTO CUP test, C++ mocked startup test, and 21+5 Python tests.
+Mock code is for host testing only: not linked into firmware.
+
+======================================================================
+4. VERIFIED HISTORY / EVIDENCE (DO NOT CONFLATE)
+======================================================================
+2026-11-08: R12 FIX4 introduced/verified by source and host tests. Nine
+holes, scorecard, AUTO CUP ON/OFF, audio and game modes were present.
+The earlier runtime launcher was replaced in R13; old code is retained in
+Git history and historical ZIPs, not in current firmware builds.
+
+2026-11-10: R13 FIX1 Windows PlatformIO BUILD PASS reported by user:
+'firmware.bin' ESP32-S3 image 614,608 bytes, Flash/RAM fit. This confirms
+compilation and linking, not the physical display by itself.
+
+2026-11-10: Real-device checks identified ESP32-S3 / 16MB flash,
+factory-only app0 at offset 0x10000, capacity 0x300000; nvs 0x9000,
+otadata 0xE000, SPIFFS 0x310000. Those are the OBSERVED values on that
+one StopWatch, not absolute offsets for other devices.
+
+R13 FIX1 preflight stopped on unexpected factory APP label 'app0'.
+R13 FIX2 preflight stopped on invalid ota_seq in unused otadata sector.
+R13 FIX3 resolved factory-only selection without consuming unused otadata
+while preserving stricter OTA-app selection. No other flash sectors changed.
+
+2026-11-10: The user explicitly reported '画面うつりました！' for golfM5
+R13 FIX3. Therefore DISPLAY PASS for that device and software line.
+Do not substitute or claim a full nine-hole hardware regression: real-game
+input/audio/long-session performance was not exhaustively reported here.
+
+2026-11-10: R13 FIX3 source was placed in GitHub main; then its original
+source obtained MIT SPDX headers and LICENSE (commit 1a8ac0ad3f03da847877438f79ced598c9ce021c).
+Original screenshot assets and WAV_PREVIEW files were retained.
+
+2026-12-18: Repository audited against the R13 FIX3 release ZIP; runtime
+sources and 26 Python cases were already tracked. TEST_NATIVE_BOOT.cpp was
+missing from main and is now included under tests/. Host mock files and test
+runner were added for independently reproducible local regression. Original
+R13 FIX3 release text logs and patch documents were moved into docs/history
+as evidence. No runtime game logic, UI, physics or firmware boot logic was
+modified for this handoff update. This entry is an editorial/host-test change.
+
+HOST TEST STATUS: 2026-12-18, source-equivalent R13 FIX3 local snapshot:
+C++ AUTO CUP PASS; C++ native setup/loop mock PASS; Python flash selection
+21 cases PASS; Python FIX3 5 cases PASS. These are host tests ONLY.
+The 2026-12-18 GitHub documentation/test additions have not been followed
+by a new Windows PlatformIO build or a new physical-device flash; that is
+not required to establish their non-runtime nature.
+
+DISTRIBUTION: Player-facing README links to existing WebBurner URL
+https://burner.m5stack.com/WQ7ULB and share code K6QLhtHT8JSs3j9S.
+Whether the distributor image matches current R13 FIX3 Git source has NOT
+been confirmed. Do not advertise version equivalence without proof.
+
+======================================================================
+5. FUTURE WORK / BACKLOG — PRIORITIES AND ACCEPTANCE CRITERIA
+======================================================================
+Every item below is NOT YET COMPLETED unless separately dated as done.
+Proposed enhancements are candidates, NOT user-approved specifications.
+
+P0 — SAFETY AND BASELINE
+[ ] When modifying runtime or build config, compare against preserved R13
+    FIX3 and run one appropriate host build/test before shipping changes.
+    No repetitive read-only audits or extra manual benchmark downloads.
+[ ] On the next real feature/bugfix release, use APP-ONLY and have the user
+    verify screen startup; record exact version, test scope and outcome.
+[ ] Record every implementation/bugfix, commit SHA, files changed, test
+    outcome and outstanding issues in this golf.txt before ending a task.
+
+P1 — GAMEPLAY REGRESSION (NO ADDITIONAL FLASH JUST FOR DIAGNOSIS)
+[ ] At the next ordinary real-device validation, check both physical
+    buttons, touch arrows/impact, full 9-hole tournament navigation,
+    scorecard, long-drive 3-attempt flow, AUTO CUP modes, and replay.
+    Acceptance: user-observed input and transitions work; record failures.
+[ ] Observe actual ball-flight, water/ravine recovery, bunker and tree
+    interactions and penalties in representative courses, and PCM strike
+    sound/vibration. Acceptance: compare to current rules, no regressions.
+[ ] Observe rendering stability, power use and gameplay responsiveness
+    only if a user-visible issue appears. Avoid diagnostic-only firmware.
+
+P1 — RELEASE / PUBLICATION
+[ ] Confirm the WebBurner version and share code against the published Git
+    source before calling them identical. If different, state the release
+    differences; do not silently overwrite a published distribution.
+[ ] Review rights and attribution for the two preview screenshots and
+    three WAV_PREVIEW audio assets before sublicensing or packaging them.
+    The MIT code license is not a blanket asset license.
+[ ] If a release is approved, tag its exact Git commit and record the
+    build artifact SHA256, real-device PASS type and known limitations.
+
+P2 — OPTIONAL ENGINEERING ENHANCEMENTS (REQUIRE USER APPROVAL)
+[ ] Consider adding GitHub Actions for host-only tests (never flash
+    hardware from CI), after ensuring the runner works on a clean host.
+[ ] Improve menus/feedback or add course designs only on a concrete
+    user request. Preserve legible fonts and the first-person ball view.
+[ ] If migrating the M5Unified/M5GFX generation, treat it as a dedicated
+    compatibility project with real-device screen/audio/input checks.
+    Do NOT change 0.2.21/0.2.28 automatically because another project uses
+    0.3.0. R13 FIX3 remains the protected comparison baseline.
+[ ] If hardware detection reports unexpected board ID or memory sizes,
+    inspect the actual LCD dimensions and logs. The current main.cpp
+    returns early on a non-StopWatch board ID or unusable display size.
+    A less strict gate was successful in a separate StopWatch app, but no
+    equivalent golfM5 physical comparison was run; do not silently patch.
+
+======================================================================
+6. KNOWN LIMITATIONS / OPEN QUESTIONS
+======================================================================
+- R13 FIX3 display success is user-confirmed, but exhaustive physical
+  testing of all features, FPS, battery life and multiple StopWatch devices
+  has not been documented. Those remain UNVERIFIED, not failures.
+- Current README is deliberately nontechnical; all build/safety detail
+  should remain in this file and rule.txt.
+- Exact per-device APP layout must be read live; the 2026-11-10 table is
+  just one known example. Never hardcode offset 0x10000 for every unit.
+- Source code is MIT-licensed; visual and audio preview assets have
+  separate/undetermined redistribution scope until reviewed.
+- The historical ZIP's original TEST_NATIVE_BOOT.cpp used transient mock
+  headers; reproducible mock headers have now been committed under tests/.
+- No source claims that a Windows build was re-run on 2026-12-18; new work
+  is test/docs-only. Do not treat a mock test as real hardware execution.
+
+======================================================================
+7. HANDOFF PROCEDURE FOR ANOTHER DEVELOPMENT AGENT
+======================================================================
+1. Open https://github.com/Layer812/golfM5 and read rule.txt and golf.txt.
+2. Pull HEAD of main; inspect README.md/README_JA.md for intended gameplay.
+3. Read src/main.cpp, golf_game.cpp, GamePhysics.hpp, GameControls.hpp and
+   platformio.ini. Do not substitute a different historical ZIP or codebase.
+4. If improving source: make a minimal change, run applicable host tests,
+   build firmware through the existing CMD, and keep APP-only guard intact.
+5. Treat hardware status as pending unless the user provides a result.
+6. Update golf.txt at each milestone with completed/pending, exact commit,
+   test level, user feedback and NEXT ACTION. Update rule.txt only when the
+   project policy actually changes.
+7. Commit coherent changes to GitHub without force-push or resetting other
+   maintainers' commits. Keep docs and code together in a discoverable tree.
+
+ACTIONS DONE IN THIS HANDOFF UPDATE
+- Audited current repository file list and the R13 FIX3 distribution ZIP.
+- Filled the missing independent-startup host-test source.
+- Added self-contained host API mocks and a one-command host test runner.
+- Archived original R13 FIX3 development diffs/logs outside the README.
+- Created this rolling status/backlog and durable development rules.
+- No changes to src/, platformio.ini, hardware flashing implementation.

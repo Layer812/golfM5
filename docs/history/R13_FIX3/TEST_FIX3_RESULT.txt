@@ -1,0 +1,25 @@
+R13 FIX3 factory-only boot selection preflight
+Previous Windows PlatformIO real build: PASS (614608 bytes) per user log
+R13 FIX3 build: not run on Windows here
+Protected FIX2 files SHA256 identical: 16
+Python host tests: 21 previous + 5 new PASS
+Python syntax: PASS
+Source implementation diff: flash_app_only.py only
+Physical flash and display: not yet tested
+
+TEST_FIX2_RESULT.txt
+FIX1_README_JA.md
+platformio.ini
+R12_TO_R13_GOLF_ONLY.diff
+.gitignore
+TEST_FACTORY_APP_BOOT.py
+FIX2_README_JA.md
+RUN_NATIVE_BUILD_FLASH_APP_ONLY.cmd
+RUN_NATIVE_BUILD_ONLY.cmd
+TEST_RESULTS.txt
+TEST_NATIVE_BOOT.cpp
+src/GameControls.hpp
+src/golf_game.cpp
+src/main.cpp
+src/GamePhysics.hpp
+boards/golf-stopwatch.json
