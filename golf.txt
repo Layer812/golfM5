@@ -284,3 +284,18 @@ unchanged by this documentation-only acceptance commit. Original contributor
 commit 0f042a87048ace85a3a8790da3cdb634d53fd31d remains in ancestry.
 Main source integration approved; M5Burner/WebBurner distribution image not
 updated. Next: user may publish a new binary separately if desired.
+
+2026-12-30 — M5BURNER DISTRIBUTION CANDIDATE (suggested label R14)
+Clean build from main 1e2c580cdc3bfa6b4b74d176324e63b6fab20174: PASS (no warnings/errors).
+APP 621,680 bytes, SHA256 ab71c6309d878285a08180b8985871e59e2d25c3a24b73f91cf14408a9cc0ba7; identical to prior cloud FIX1 APP.
+Full 16MB raw image (offset 0x0), 16,777,216 bytes, SHA256 34d952a11def553f16eb7e6f0ae11b7234c7ac0e078703288955849676eb3b88.
+Assembled from freshly built bootloader, generated default_16MB.csv partition
+table, official SDK boot_app0, fresh APP at PlatformIO offsets 0/0x8000/0xe000/0x10000.
+Verified component byte equality, non-overlap, FF padding, image headers,
+image checksums, partition checksum and APP fit. No device readback/private
+settings, no binaries committed to Git. Full clean-install layout OTA app0/app1
+differs from prior observed factory-only device layout. Full image boot and
+M5Burner ingestion are UNVERIFIED; clean-install test on a spare StopWatch
+before publication. Existing-device updates remain APP-only. English, Japanese
+and Simplified Chinese release notes prepared. No M5Burner upload or publishing
+performed; existing public share code unchanged. R14 is a proposed release label.
