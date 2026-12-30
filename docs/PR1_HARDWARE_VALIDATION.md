@@ -14,6 +14,10 @@ in a separate clean checkout. Install PlatformIO CLI through the usual local
 environment if needed. Confirm `git rev-parse HEAD` and save the actual SHA.
 The current golfM5 R13 FIX3 configuration pins PlatformIO espressif32 6.12.0,
 M5Unified 0.2.21 and M5GFX 0.2.28; keep these together for the regression comparison.
+Both are fetched from their verified official Git tag commits (GFX first), as
+PlatformIO Registry no longer resolves M5GFX 0.2.28 in the reported environment.
+For an existing failed checkout, remove only the local .pio build directory
+before re-running the build; no device flash or installed toolchain is erased.
 A 0.3.x common-library migration is a separate device-compatibility gate;
 do not claim this validation branch satisfies that migration.
 

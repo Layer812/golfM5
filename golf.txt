@@ -251,3 +251,11 @@ Merged on isolated candidate, preserving contributor ancestry and history.
 - HOLD main/public distribution; device display, gameplay and performance
   UNVERIFIED. Record candidate commit with git rev-parse HEAD and result
   before release. No GitHub Actions.
+
+2026-12-30 — candidate build dependency FIX1
+User's fresh PlatformIO install obtained M5Unified 0.2.21, then selected
+M5GFX 0.3.2 transitively and failed resolving explicit Registry M5GFX 0.2.28.
+The exact upstream tags still exist; pin official Git commit hashes instead:
+M5GFX 0.2.28 d91077b9a607b59404e4e4a49f775c792bfae382 (first),
+M5Unified 0.2.21 3eaaf828adfd0923c71ccc2e233a0199d9958faa.
+No version migration, no hardware changes. Clean local .pio before rebuilding.
