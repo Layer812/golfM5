@@ -225,3 +225,29 @@ ACTIONS DONE IN THIS HANDOFF UPDATE
 - Archived original R13 FIX3 development diffs/logs outside the README.
 - Created this rolling status/backlog and durable development rules.
 - No changes to src/, platformio.ini, hardware flashing implementation.
+
+======================================================================
+8. 2026-12-30 — PR #1 INTEGRATION VALIDATION CANDIDATE
+======================================================================
+Branch: work/pr1-hud-hardware-validation-20261230 (not main).
+Current base b942eae (R13 FIX3 plus 2026-12-18 handoff).
+Contributor @nongxl, original commit 0f042a87048ace85a3a8790da3cdb634d53fd31d.
+Merged on isolated candidate, preserving contributor ancestry and history.
+- All contributor features: swipe aim, enlarged live IMPACT, vertical power,
+  relocated map/wind/status, bezel hints and Chinese README.
+- Maintain physical buttons, AUTO CUP/fixed heading and ±75 degree limit.
+- Suppress stale touch across menu/shot/flight/result transitions; prevent
+  stationary impact touches from forcing a frame each input poll.
+- Bound minimap fairway edges, keep wind/shot status during flight/roll, and
+  call the three swipe sensitivities AIM SPEED rather than discrete AIM STEP.
+- All three READMEs keep the published-image qualification.
+- Startup, board/PlatformIO config, assets, audio logic and APP-only safety
+  scripts untouched. Keep the R13 FIX3 dependency pair for this comparison;
+  no 0.3.x migration claimed; separate migration/physical test required.
+- Baseline host suite PASS; candidate host suite PASS including new swipe
+  capture / release guard / sensitivity / aim-launch parity regression
+  and all 26 APP-selection unit cases (mocked, no physical access).
+- See docs/PR1_HARDWARE_VALIDATION.md for fresh build and physical checklist.
+- HOLD main/public distribution; device display, gameplay and performance
+  UNVERIFIED. Record candidate commit with git rev-parse HEAD and result
+  before release. No GitHub Actions.

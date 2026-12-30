@@ -1,6 +1,6 @@
 # BALL'S EYE GOLF — golfM5
 
-[English](README.md) | [日本語](README_JA.md)
+[English](README.md) | [日本語](README_JA.md) | [简体中文](README_ZH.md)
 
 A first-person golf game for the **M5Stack StopWatch**. Play from the **ball's point of view** and experience each shot, bounce, roll, and drop on a round AMOLED display.
 
@@ -13,12 +13,12 @@ A first-person golf game for the **M5Stack StopWatch**. Play from the **ball's p
 - [Install with M5Stack WebBurner](https://burner.m5stack.com/WQ7ULB)
 - M5Burner share code: `K6QLhtHT8JSs3j9S`
 
-The WebBurner release may not match the latest source revision in this repository.
+The WebBurner release may not match the latest source revision in this repository. The swipe/HUD changes on this validation branch are not yet confirmed on hardware; inclusion in the published image is also unverified.
 
 ## Features
 
 - **Nine-hole tournament** featuring fairways, trees, bunkers, ponds, ravines, and doglegs
-- **Courses from 92 to 480 metres**, with a scorecard showing par, strokes, and cumulative results
+- **Courses from 76 to 480 metres**, with a scorecard showing par, strokes, and cumulative results
 - **Long-drive challenge**: try three balls and aim for your greatest distance
 - Ball-eye perspective with wind, flight, bouncing, rolling, and adjustable shot impact
 - First-person water and ravine drop sequences, followed by penalty recovery
@@ -31,11 +31,11 @@ The WebBurner release may not match the latest source revision in this repositor
 | --- | --- |
 | Right physical button | Take a shot |
 | Left physical button | Open or close the settings menu |
-| On-screen left/right arrows | Adjust aim |
-| Drag the IMPACT circle | Adjust the left/right impact point |
+| Swipe left/right on screen | Adjust aim direction |
+| Drag the bottom IMPACT circle | Adjust the left/right impact point (magnified live preview appears at center) |
 | Tap or press a physical button after completing a hole | Proceed to the next hole or start a new round |
 
-Settings include **TOURNAMENT 9H**, **DRACON 3 BALLS**, **AIM STEP**, **AUTO CUP**, **SOUND**, and **VIBRATION**.
+Settings include **TOURNAMENT 9H**, **DRACON 3 BALLS**, **AIM SPEED**, **AUTO CUP**, **SOUND**, and **VIBRATION**.
 
 ## License
 

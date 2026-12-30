@@ -206,10 +206,16 @@ struct Game {
     // Each tap turns 5 degrees. The new heading is used both by the
     // first-person camera and by the actual launch velocity in shoot().
     void steerAim(int dir, int stepDegrees=5) {
-        if (state != State::READY || dir == 0) return;
-        const float step = clampf((float)stepDegrees,1.0f,10.0f)*0.01745329251994f;
+        if (dir == 0) return;
+        const float step = clampf((float)stepDegrees,1.0f,10.0f);
+        steerAimDelta(dir < 0 ? -step : step);
+    }
+
+    // Smooth horizontal swipe steering; the camera and shot share this bearing.
+    void steerAimDelta(float deltaDegrees) {
+        if (state != State::READY || fabsf(deltaDegrees) < 0.001f) return;
         static constexpr float LIMIT = 1.308996939f;  // +/- 75 degrees
-        aimOffset = clampf(aimOffset + (dir < 0 ? -step : step), -LIMIT, LIMIT);
+        aimOffset = clampf(aimOffset + deltaDegrees * 0.01745329251994f, -LIMIT, LIMIT);
         updateAim();
     }
 

@@ -1,0 +1,62 @@
+# PR #1 — swipe / HUD hardware validation
+
+**Status: candidate, not main/release.** Credit: [@nongxl](https://github.com/nongxl),
+[original PR #1](https://github.com/Layer812/golfM5/pull/1).
+Contributor commit: `0f042a87048ace85a3a8790da3cdb634d53fd31d`.
+Current baseline before integration: `b942eae` (R13 FIX3 source plus handoff).
+Original PR commit is kept in the candidate ancestry. No application binary,
+bootloader, partition table, preview asset, or distribution image is replaced.
+
+## Windows, fresh build and single APP-only flash
+
+Use the candidate branch `work/pr1-hud-hardware-validation-20261230`, not main,
+in a separate clean checkout. Install PlatformIO CLI through the usual local
+environment if needed. Confirm `git rev-parse HEAD` and save the actual SHA.
+The current golfM5 R13 FIX3 configuration pins PlatformIO espressif32 6.12.0,
+M5Unified 0.2.21 and M5GFX 0.2.28; keep these together for the regression comparison.
+A 0.3.x common-library migration is a separate device-compatibility gate;
+do not claim this validation branch satisfies that migration.
+
+```bat
+git clone --branch work/pr1-hud-hardware-validation-20261230 https://github.com/Layer812/golfM5.git golfM5-pr1
+cd golfM5-pr1
+git rev-parse HEAD
+pio run -e golf_native -t clean
+RUN_NATIVE_BUILD_ONLY.cmd
+```
+
+Stop if build fails. Confirm the physical StopWatch COM port, close the serial
+monitor and place it in ROM download mode. Set the actual COM port explicitly:
+```bat
+python flash_app_only.py COMxx .pio\build\golf_native\firmware.bin
+```
+
+Replace COMxx; do not use a fixed offset or a generic upload/erase command.
+This uses the existing preflight to select the active APP slot and preserves
+all other flash regions. Record device identity, build SHA, application SHA256
+and the flash result. Reboot manually and check the display. No GitHub Actions.
+
+## Acceptance checklist (real device, one normal flash)
+
+- [ ] Boot: physical StopWatch splash, 466x466 screen, normal display/PSRAM,
+  no reset or hang; serial log reports actual board and memory.
+- [ ] READY screen: central view unobstructed; left map and right 156px power
+  gauge, wind/shot info and bezel hints legible and not clipped.
+- [ ] Horizontal swipe direction: right drag turns aim left, left turns right;
+  stationary tap does not alter aim, small movement filtered; LOW/MID/HIGH
+  sensitivities differ, aim limited to ±75 degrees.
+- [ ] Drag bottom IMPACT pad: centered, +/- extrema and live central magnified
+  preview; release removes preview; dragging across regions never switches
+  gestures. Other touches never shoot.
+- [ ] Keep finger held across menu close, physical shot, cup/next hole and
+  long-drive result; no unexpected aim, next-hole skip or impact edit.
+- [ ] Physical left menu / right shot; power and actual launch heading match
+  readouts. AUTO CUP ON and OFF; water penalty restores expected heading.
+- [ ] In-flight/rolling readouts, wind, map, hazards and shot feedback intact.
+- [ ] 9-hole tournament scorecard and next-hole transitions, DRACON three-shot
+  round, replay, sound, vibration, water/ravine/bunker interactions.
+- [ ] Compare responsiveness and legibility to preserved R13 FIX3; adjust
+  HUD only if an issue is observed. No FPS/quality claim without measurement.
+
+Do not merge main or update a WebBurner/M5Burner release until device results
+are recorded and the owner approves. Keep original PR #1 open for discussion.

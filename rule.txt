@@ -22,7 +22,8 @@ changes. README.md / README_JA.md are player-facing, not engineering runbooks.
 - The game is FIRST-PERSON golf, from the ball's point of view; keep it so.
 - Preserve nine different holes, the scorecard, three-ball long drive, wind,
   hazards, ball physics, left/right impact, AUTO CUP ON/OFF and club sounds.
-- Buttons: left opens settings, right shoots; touch operates arrows/IMPACT.
+- Buttons: left opens settings, right shoots. R13 FIX3 uses touch arrows/IMPACT.
+  PR #1 validation branch proposes swipe aim/IMPACT, not a release change.
 - Do not replace the game's content or rules while updating the boot or build.
 - Use readable UI text. Avoid the smallest fonts for new interfaces.
 - Do not perform cosmetic rewrites or unrelated refactors during a bug fix.
