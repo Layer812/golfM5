@@ -13,7 +13,7 @@
 - [使用 M5Stack WebBurner 安装](https://burner.m5stack.com/WQ7ULB)
 - M5Burner 分享码：`K6QLhtHT8JSs3j9S`
 
-※ WebBurner 发布的版本可能与本仓库最新的源代码版本存在差异。此验证分支的滑动与 HUD 改进尚未完成真机测试，也未确认已包含在发布镜像中。
+[@nongxl](https://github.com/nongxl) 贡献的 [PR #1](https://github.com/Layer812/golfM5/pull/1) 滑动操作及 HUD 改进已于 2026-12-30 在 StopWatch 真机上验证，并获准合入 main。维护者反馈滑动操作舒适、画面更易阅读，本次试玩未发现问题。本次源代码合并并未更新已发布的 WebBurner/M5Burner 镜像。
 
 ## 游戏特色
 

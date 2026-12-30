@@ -13,7 +13,7 @@ A first-person golf game for the **M5Stack StopWatch**. Play from the **ball's p
 - [Install with M5Stack WebBurner](https://burner.m5stack.com/WQ7ULB)
 - M5Burner share code: `K6QLhtHT8JSs3j9S`
 
-The WebBurner release may not match the latest source revision in this repository. The swipe/HUD changes on this validation branch are not yet confirmed on hardware; inclusion in the published image is also unverified.
+The swipe and HUD improvements from [PR #1](https://github.com/Layer812/golfM5/pull/1), contributed by [@nongxl](https://github.com/nongxl), were tested on a physical StopWatch on 2026-12-30 and accepted into main. The maintainer found the swipe controls comfortable and the screen easier to read, with no issues in the reported play test. The published WebBurner/M5Burner image has not been updated as part of this source integration.
 
 ## Features
 

@@ -1,5 +1,5 @@
 BALL'S EYE GOLF / golfM5 — Development Rules R1
-Updated: 2026-12-18 (JST)
+Updated: 2026-12-30 (JST)
 Repository: https://github.com/Layer812/golfM5
 Default branch: main
 
@@ -10,9 +10,10 @@ changes. README.md / README_JA.md are player-facing, not engineering runbooks.
 
 1. SOURCE OF TRUTH
 - The latest committed main branch is the only authoritative working source.
-- The reference functional release is R13 FIX3 (BALL'S EYE GOLF for StopWatch).
-- Preserve the working R13 FIX3 baseline until a replacement is actually
-  verified on hardware. Do not mark a host build as a physical-device PASS.
+- The reference public firmware release remains R13 FIX3. The current main
+  source includes PR #1 swipe/HUD improvements accepted by the owner after
+  a physical StopWatch play test on 2026-12-30. Preserve this working baseline.
+- Do not mark a host build as a physical-device PASS.
 - R12 FIX4 and earlier revisions remain in Git history. Historical files under
   docs/history/ are archival evidence; their old status statements are NOT
   the current status. Do not copy an older build flow over the current one.
@@ -22,8 +23,8 @@ changes. README.md / README_JA.md are player-facing, not engineering runbooks.
 - The game is FIRST-PERSON golf, from the ball's point of view; keep it so.
 - Preserve nine different holes, the scorecard, three-ball long drive, wind,
   hazards, ball physics, left/right impact, AUTO CUP ON/OFF and club sounds.
-- Buttons: left opens settings, right shoots. R13 FIX3 uses touch arrows/IMPACT.
-  PR #1 validation branch proposes swipe aim/IMPACT, not a release change.
+- Buttons: left opens settings, right shoots. Current main uses swipe aim,
+  AIM SPEED and IMPACT with a live magnified preview (PR #1).
 - Do not replace the game's content or rules while updating the boot or build.
 - Use readable UI text. Avoid the smallest fonts for new interfaces.
 - Do not perform cosmetic rewrites or unrelated refactors during a bug fix.
@@ -60,7 +61,8 @@ changes. README.md / README_JA.md are player-facing, not engineering runbooks.
 - Original source files are MIT-licensed: see LICENSE and SPDX headers.
 - Third-party SDKs/libraries keep their own licenses. Screenshots/WAV previews
   are not declared MIT in the source license; verify rights before repackaging.
-- Player-facing README.md is English; README_JA.md is Japanese. Keep them
+- Player-facing README.md is English; README_JA.md is Japanese; README_ZH.md
+  is Simplified Chinese, contributed by @nongxl. Keep them
   concise: gameplay, controls, installation, license. Do not add long build
   instructions or internal initialization explanations to these READMEs.
 - Place engineering details, test results, and future work in golf.txt.

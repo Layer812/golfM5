@@ -25,7 +25,7 @@ M5Stack **StopWatch**（円形AMOLED）向けの一人称視点ゴルフゲー�
 - ドライバー・スプーン・パターそれぞれの打球音
 - **AUTO CUP ON/OFF**：カップへの自動方向合わせと手動照準の切替
 
-この検証ブランチのスワイプ／HUD変更は実機未検証であり、公開済みイメージへの反映も未確認です。
+[@nongxl](https://github.com/nongxl) さんによる[PR #1](https://github.com/Layer812/golfM5/pull/1) のスワイプ操作・HUD改善は2026年12月30日にStopWatch実機で確認し、mainへの取り込みを承認しました。操作は快適で画面も見やすく、今回の試遊で問題は報告されませんでした。公開済みWebBurner/M5Burnerイメージは今回のソース統合では更新していません。
 
 ## 操作
 

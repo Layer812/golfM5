@@ -1,8 +1,8 @@
 BALL'S EYE GOLF — PERSISTENT DEVELOPMENT HANDOFF / STATUS / BACKLOG
-Updated: 2026-12-18 JST
+Updated: 2026-12-30 JST
 Repository: https://github.com/Layer812/golfM5
 Branch: main
-Status baseline: R13 FIX3 independent-startup version (preserved)
+Status baseline: R13 FIX3 independent startup plus PR #1 swipe/HUD, physical play test accepted; public firmware release unchanged
 Read first: rule.txt, then this file. Check GitHub's current HEAD after reading.
 
 ======================================================================
@@ -12,18 +12,19 @@ An original, first-person golf game for the round-screen M5Stack StopWatch.
 The player observes flight, landing, rolling and hazards from the ball's eye.
 The project includes a standalone Arduino/PlatformIO application, a 3D golf
 simulation, 9 courses, a three-ball long-drive mode and safe APP-only flashing.
-Public-facing text is in README.md (English) and README_JA.md (Japanese).
+Public-facing text is in README.md (English), README_JA.md (Japanese) and README_ZH.md (Simplified Chinese).
 
 Features already present in code, not promises:
-- Nine separately described course layouts, 92-480m, with fairway shape,
+- Nine separately described course layouts, 76-480m, with fairway shape,
   obstacles/hazards such as trees, water, ravines and bunkers.
 - Tournament scorecard with strokes, par and cumulative performance.
 - Long-drive challenge with three attempts and longest-distance result.
 - Shot direction, variable shot power, impact side, wind, trajectory, bounce,
   rolling, cup detection, falling/recovery sequences and penalties.
 - AUTO CUP ON/OFF; the player may choose automated cup-facing or manual aim.
-- Left physical button=settings; right physical button=shot; touch arrows
-  change aim; IMPACT drag adjusts strike offset; completion advances stage.
+- Left physical button=settings; right physical button=shot; swipe changes
+  aim (AIM SPEED); IMPACT drag adjusts strike offset with live magnification;
+  completion advances stage.
 - Different short PCM shot effects for driver, spoon and putter, plus sound
   and vibration controls; WAV_PREVIEW files are preview assets.
 
@@ -270,3 +271,16 @@ No compiler warnings/errors found in build log; host regression rerun PASS.
 No binary uploaded, no physical flash/display/gameplay attempted. Windows
 build is independently pending unless the owner reports its result. Main
 and M5Burner/WebBurner remain unchanged. Next: one APP-only StopWatch test.
+
+2026-12-30 — OWNER HARDWARE ACCEPTANCE / MAIN INTEGRATION
+The owner reported Windows firmware writing succeeded, then confirmed the
+physical StopWatch play test: comfortable swipe operation, more readable
+screen and no issues observed; explicitly approved integration into main.
+DISPLAY PASS / SWIPE-HUD PLAY TEST PASS (owner-reported). Exact Windows
+firmware hash, flash readback log, all checklist items, full game modes and
+quantitative FPS/battery/long-session tests are not independently documented.
+The reviewed candidate is 2a38c364a390c2c1599a296e9628efbedbac8fa2; its code/build files are
+unchanged by this documentation-only acceptance commit. Original contributor
+commit 0f042a87048ace85a3a8790da3cdb634d53fd31d remains in ancestry.
+Main source integration approved; M5Burner/WebBurner distribution image not
+updated. Next: user may publish a new binary separately if desired.
