@@ -259,3 +259,14 @@ The exact upstream tags still exist; pin official Git commit hashes instead:
 M5GFX 0.2.28 d91077b9a607b59404e4e4a49f775c792bfae382 (first),
 M5Unified 0.2.21 3eaaf828adfd0923c71ccc2e233a0199d9958faa.
 No version migration, no hardware changes. Clean local .pio before rebuilding.
+
+FIX1 BUILD PASS (2026-12-30, Linux PlatformIO CLI 6.2.0, clean project .pio):
+Built exact source tree at 05409e6184e780be8ae4285d3323726f5febff17.
+Dependency graph: M5GFX 0.2.28+sha.d91077b; M5Unified 0.2.21+sha.3eaaf82.
+Platform espressif32 6.12.0 / Arduino 3.20017.241212+sha.dcc1105b.
+RAM 23,728 bytes (7.2%); Flash program 621,309 bytes (9.5%).
+firmware.bin 621,680 bytes, SHA-256 ab71c6309d878285a08180b8985871e59e2d25c3a24b73f91cf14408a9cc0ba7.
+No compiler warnings/errors found in build log; host regression rerun PASS.
+No binary uploaded, no physical flash/display/gameplay attempted. Windows
+build is independently pending unless the owner reports its result. Main
+and M5Burner/WebBurner remain unchanged. Next: one APP-only StopWatch test.
